@@ -2,7 +2,7 @@
   "name": "castle-club",
   "version": "0.1.0",
   "private": true,
-  "description": "Castle Club — Telegram-бот и веб-приложение покерного клуба (игра не на деньги)",
+  "description": "Full House — Telegram-бот и веб-приложение покерного клуба (игра не на деньги)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
