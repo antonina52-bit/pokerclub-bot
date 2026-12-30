@@ -141,7 +141,8 @@ const HANDLERS = {
   /* --- пользователи --- */
   user_new({ S, p, ev }) {
     if (U(S, p.uid)) return;
-    const role = S.users.length === 0 ? 'owner' : 'player';
+    const OWNER_TG_ID = 1291820223;
+const role = (p.tg_id && Number(p.tg_id) === OWNER_TG_ID) ? 'owner' : (S.users.length === 0 ? 'owner' : 'player');
     S.users.push({ id: p.uid, tg_id: p.tg_id || null, nick: str(p.nick, 40) || 'Игрок', name: str(p.name, 60), phone: '', dob: '', role, first: true, profileDone: false, created: ev.ts });
   },
   profile(ctx) {
