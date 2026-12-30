@@ -1,4 +1,4 @@
-// Castle Club — обработчик запросов (Web Request -> Response).
+// Full House — обработчик запросов (Web Request -> Response).
 // Один и тот же код работает в Neon Functions, на Render и локально.
 (function () {
 'use strict';
@@ -95,8 +95,8 @@ function createHandler(opts) {
     BOT.username = me.result.username; await store.setKV('bot_username', BOT.username);
     const r = await tg('setWebhook', { url: publicUrl + await hookPath(), allowed_updates: ['message'] });
     await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Клуб', web_app: { url: appUrl(publicUrl) } } });
-    await tg('setMyCommands', { commands: [{ command: 'start', description: 'Открыть Castle Club' }] });
-    await tg('setMyDescription', { description: 'Castle Club — покерный клуб (игра не на деньги, 18+). Запись на турниры, таймер, рейтинг.' });
+    await tg('setMyCommands', { commands: [{ command: 'start', description: 'Открыть Full House' }] });
+    await tg('setMyDescription', { description: 'Full House — покерный клуб (игра не на деньги, 18+). Запись на турниры, таймер, рейтинг.' });
     BOT.hooked = !!(r && r.ok);
     return { ok: BOT.hooked, username: BOT.username };
   }
@@ -104,7 +104,7 @@ function createHandler(opts) {
     const msg = u.message; if (!msg || !msg.chat) return;
     if (msg.text && msg.text.startsWith('/start')) {
       await tg('sendMessage', { chat_id: msg.chat.id,
-        text: '🏰 Castle Club — покерный клуб (игра не на деньги, 18+).\n\nЗдесь можно записаться на турнир, следить за таймером, запросить ребай и посмотреть рейтинг. Нажмите кнопку ниже, чтобы открыть приложение.',
+        text: '🏰 Full House — покерный клуб (игра не на деньги, 18+).\n\nЗдесь можно записаться на турнир, следить за таймером, запросить ребай и посмотреть рейтинг. Нажмите кнопку ниже, чтобы открыть приложение.',
         reply_markup: { inline_keyboard: [[{ text: 'Открыть приложение', web_app: { url: appUrl(publicUrl) } }]] } });
     } else await tg('sendMessage', { chat_id: msg.chat.id, text: 'Всё управление — в приложении: кнопка «Клуб» внизу слева или команда /start.' });
   }
@@ -114,7 +114,7 @@ function createHandler(opts) {
   const J = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, CORS) });
   const attempts = new Map();
   function tooMany(key) { const now = Date.now(); const a = (attempts.get(key) || []).filter(t => now - t < 15 * 60000); a.push(now); attempts.set(key, a); return a.length > 8; }
-  const setupPage = () => `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Castle Club — настройка</title>
+  const setupPage = () => `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Full House — настройка</title>
 <style>body{margin:0;background:#0a0a0b;color:#f4efe5;font:16px Inter,system-ui,sans-serif}main{max-width:440px;margin:0 auto;padding:24px 16px}h1{color:#f2d892;font-size:24px}label{display:block;color:#a9a296;font-size:13px;margin:14px 0 6px}input{width:100%;box-sizing:border-box;background:#1c1a1e;border:1px solid #2c2930;border-radius:10px;padding:13px;color:#f4efe5;font-size:16px}button{width:100%;margin-top:18px;padding:14px;border-radius:12px;border:none;background:linear-gradient(180deg,#f2d892,#d8b45f);color:#1a1407;font-weight:700;font-size:16px}#r{margin-top:16px;line-height:1.5}a{color:#f2d892}</style></head>
 <body><main><img src="/logo.svg" width="64" height="64" alt=""><h1>Подключение Telegram-бота</h1>
 <p style="color:#a9a296">Вставьте токен бота из @BotFather (кнопка Copy) и код настройки. Токен сохранится только на сервере.</p>

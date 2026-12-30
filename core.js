@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-// Castle Club — общая логика. Всё состояние строится проигрыванием журнала событий.
+// Full House — общая логика. Всё состояние строится проигрыванием журнала событий.
 // Каждое событие: { id, ts, uid, type, payload }. Повторное проигрывание даёт тот же результат.
 
 const MIN = 60000, DAY = 86400000;
@@ -155,7 +155,7 @@ const role = (p.tg_id && Number(p.tg_id) === OWNER_TG_ID) ? 'owner' : (S.users.l
     if (S.users.some(u => u.id !== me.id && u.nick.toLowerCase() === nk.toLowerCase())) no('Такой ник уже занят');
     Object.assign(me, { name, nick: nk, phone, dob, profileDone: true });
     ctx.log('Регистрация игрока: ' + nk);
-    ctx.notify(me.id, 'Добро пожаловать в Castle Club! Первый вход в подарок 🎁');
+    ctx.notify(me.id, 'Добро пожаловать в Full House! Первый вход в подарок 🎁');
   },
   new_player(ctx) {
     ctx.need('checkin');

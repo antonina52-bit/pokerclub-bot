@@ -29,4 +29,4 @@ http.createServer(async (req, res) => {
   const r = await handle(request);
   res.writeHead(r.status, Object.fromEntries(r.headers));
   res.end(Buffer.from(await r.arrayBuffer()));
-}).listen(PORT, () => console.log('Castle Club слушает порт ' + PORT));
+}).listen(PORT, () => console.log('Full House слушает порт ' + PORT));

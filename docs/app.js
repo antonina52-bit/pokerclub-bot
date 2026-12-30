@@ -1,5 +1,5 @@
 'use strict';
-/* Castle Club — клиент. Один и тот же код работает в Telegram и в обычном браузере. */
+/* Full House — клиент. Один и тот же код работает в Telegram и в обычном браузере. */
 const C = window.CORE;
 const MIN = C.MIN, DAY = C.DAY;
 const TGW = window.Telegram && window.Telegram.WebApp;
@@ -151,15 +151,15 @@ function stChip(o) {
 const avatar = id => `<div class="av">${esc((nick(id)[0] || '?').toUpperCase())}</div>`;
 function header(sub) {
   const unread = S.notes.filter(n => !n.read).length;
-  return `<div class="brand"><img src="logo.svg" alt="Castle Club">
-    <div><div class="t">CASTLE CLUB</div><div class="s">${sub}</div></div>
+  return `<div class="brand"><img src="logo.svg" alt="Full House">
+    <div><div class="t">Full House</div><div class="s">${sub}</div></div>
     <button class="bell" data-act="sheet" data-k="notes" aria-label="Уведомления">🔔${unread ? `<span class="badge">${unread}</span>` : ''}</button></div>
     ${pending.length ? `<div class="lock" style="border-color:#6b4a18;color:var(--amber);margin:-4px 0 12px">Не отправлено действий: ${pending.length}. Отправим, как только появится связь.</div>` : ''}`;
 }
 
 /* ---------- вход ---------- */
 function loginView() {
-  return `<main><div class="brand"><img src="logo.svg" alt="Castle Club"><div><div class="t">CASTLE CLUB</div><div class="s">Покерный клуб · игра не на деньги · 18+</div></div></div>
+  return `<main><div class="brand"><img src="logo.svg" alt="Full House"><div><div class="t">Full House</div><div class="s">Покерный клуб · игра не на деньги · 18+</div></div></div>
   ${BOT ? `<div class="card gold"><b>Удобнее всего — через Telegram</b><div class="small mut" style="margin-top:6px">Откройте бота и нажмите «Открыть приложение». Вход произойдёт автоматически.</div>
     <a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://t.me/${BOT}">Открыть @${BOT}</a></div>` : ''}
   <form class="card" data-form="codeLogin"><b>Нет Telegram? Вход по коду</b>
@@ -265,7 +265,7 @@ function pProfile() {
   const best = res.length ? Math.min(...res.map(r => r.place)) : '—';
   const avg = res.length ? (res.reduce((a, r) => a + r.place, 0) / res.length).toFixed(1) : '—';
   const r = myRating(me.id);
-  return `<div class="card gold"><div class="lbl">Карта игрока · Castle Club</div><div class="big" style="font-size:26px;margin:6px 0">${esc(me.nick)}</div><div class="small mut">${esc(me.phone || '')}</div></div>
+  return `<div class="card gold"><div class="lbl">Карта игрока · Full House</div><div class="big" style="font-size:26px;margin:6px 0">${esc(me.nick)}</div><div class="small mut">${esc(me.phone || '')}</div></div>
   ${debtBanner(me.id)}
   <div class="grid3"><div class="stat"><b>${res.length}</b><span>игр</span></div><div class="stat"><b>${best}</b><span>лучшее место</span></div><div class="stat"><b>${avg}</b><span>среднее место</span></div>
     <div class="stat"><b>${r ? '#' + r.place : '—'}</b><span>в рейтинге</span></div><div class="stat"><b>${r ? r.pts : 0}</b><span>очки</span></div><div class="stat"><b>${res.filter(x => x.place <= 3).length}</b><span>топ-3</span></div></div>
@@ -617,7 +617,7 @@ function sheetHtml() {
 function fullHtml() {
   const t = T(UI.full); if (!t) return '';
   const v = clockView(t);
-  return `<div class="full"><img src="logo.svg" alt="Castle Club"><div class="lbl" style="font-size:16px">${esc(t.title)} · <span data-clk="lvl" data-tid="${t.id}">${v.L.brk ? 'Перерыв' : 'Уровень ' + v.no}</span></div>
+  return `<div class="full"><img src="logo.svg" alt="Full House"><div class="lbl" style="font-size:16px">${esc(t.title)} · <span data-clk="lvl" data-tid="${t.id}">${v.L.brk ? 'Перерыв' : 'Уровень ' + v.no}</span></div>
     <div class="tm" data-clk="tm" data-tid="${t.id}">${mmss(v.rem)}</div>
     <div class="bl" data-clk="bl" data-tid="${t.id}">${blinds(v.L)}</div>
     <div class="mut" style="margin-top:10px;font-size:18px" data-clk="brk" data-tid="${t.id}">${brkText(v)}</div>
@@ -643,7 +643,7 @@ function renderInner() {
 }
 function renderOffline(msg) {
   if (S) { render(); return; }
-  document.getElementById('app').innerHTML = `<main><div class="brand"><img src="logo.svg" alt=""><div><div class="t">CASTLE CLUB</div></div></div><div class="card warn"><b>${esc(msg)}</b><div class="small mut" style="margin-top:6px">Бесплатный сервер просыпается до минуты. Повторяем автоматически…</div></div></main>`;
+  document.getElementById('app').innerHTML = `<main><div class="brand"><img src="logo.svg" alt=""><div><div class="t">Full House</div></div></div><div class="card warn"><b>${esc(msg)}</b><div class="small mut" style="margin-top:6px">Бесплатный сервер просыпается до минуты. Повторяем автоматически…</div></div></main>`;
 }
 function tick() {
   if (!S) return;
