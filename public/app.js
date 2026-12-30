@@ -152,14 +152,14 @@ const avatar = id => `<div class="av">${esc((nick(id)[0] || '?').toUpperCase())}
 function header(sub) {
   const unread = S.notes.filter(n => !n.read).length;
   return `<div class="brand"><img src="logo.svg" alt="Full House">
-    <div><div class="t">CASTLE CLUB</div><div class="s">${sub}</div></div>
+    <div><div class="t">Full House</div><div class="s">${sub}</div></div>
     <button class="bell" data-act="sheet" data-k="notes" aria-label="Уведомления">🔔${unread ? `<span class="badge">${unread}</span>` : ''}</button></div>
     ${pending.length ? `<div class="lock" style="border-color:#6b4a18;color:var(--amber);margin:-4px 0 12px">Не отправлено действий: ${pending.length}. Отправим, как только появится связь.</div>` : ''}`;
 }
 
 /* ---------- вход ---------- */
 function loginView() {
-  return `<main><div class="brand"><img src="logo.svg" alt="Full House"><div><div class="t">CASTLE CLUB</div><div class="s">Покерный клуб · игра не на деньги · 18+</div></div></div>
+  return `<main><div class="brand"><img src="logo.svg" alt="Full House"><div><div class="t">Full House</div><div class="s">Покерный клуб · игра не на деньги · 18+</div></div></div>
   ${BOT ? `<div class="card gold"><b>Удобнее всего — через Telegram</b><div class="small mut" style="margin-top:6px">Откройте бота и нажмите «Открыть приложение». Вход произойдёт автоматически.</div>
     <a class="btn wide" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://t.me/${BOT}">Открыть @${BOT}</a></div>` : ''}
   <form class="card" data-form="codeLogin"><b>Нет Telegram? Вход по коду</b>
@@ -643,7 +643,7 @@ function renderInner() {
 }
 function renderOffline(msg) {
   if (S) { render(); return; }
-  document.getElementById('app').innerHTML = `<main><div class="brand"><img src="logo.svg" alt=""><div><div class="t">CASTLE CLUB</div></div></div><div class="card warn"><b>${esc(msg)}</b><div class="small mut" style="margin-top:6px">Бесплатный сервер просыпается до минуты. Повторяем автоматически…</div></div></main>`;
+  document.getElementById('app').innerHTML = `<main><div class="brand"><img src="logo.svg" alt=""><div><div class="t">Full House</div></div></div><div class="card warn"><b>${esc(msg)}</b><div class="small mut" style="margin-top:6px">Бесплатный сервер просыпается до минуты. Повторяем автоматически…</div></div></main>`;
 }
 function tick() {
   if (!S) return;
