@@ -8,8 +8,11 @@
     "start": "node server.js",
     "test": "node test/core.test.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "pg": "^8.11.0"
+    "pg": "^8.11.0",
+    "undici": "^8.14.1"
   }
 }

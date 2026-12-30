@@ -2,6 +2,8 @@
 // Один и тот же код работает в Neon Functions, на Render и локально.
 (function () {
 'use strict';
+const { Agent, setGlobalDispatcher } = require('undici');
+setGlobalDispatcher(new Agent({ connect: { family: 4 } }));
 
 function createHandler(opts) {
   const CORE = opts.core, store = opts.store, ASSETS = opts.assets || null;
